@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Daily Quote</title>
+  <style>
+    body {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      margin: 0;
+      background: #fdfcfb;
+      font-family: 'Georgia', serif;
+      color: #333;
+    }
+    .quote-box {
+      text-align: center;
+      max-width: 700px;
+      padding: 40px;
+      background: #fff;
+      border-radius: 20px;
+      box-shadow: 0 8px 25px rgba(0,0,0,0.1);
+    }
+    .quote {
+      font-size: 1.5rem;
+      font-style: italic;
+      margin-bottom: 20px;
+    }
+    .author {
+      font-size: 1.1rem;
+      color: #666;
+    }
+  </style>
+</head>
+<body>
+  <div class="quote-box">
+    <div class="quote" id="quote"></div>
+    <div class="author" id="author"></div>
+  </div>
+
+  <script>
+    const quotes = [
+      { text: "The best way to predict the future is to create it.", author: "Peter Drucker" },
+      { text: "In the middle of every difficulty lies opportunity.", author: "Albert Einstein" },
+      { text: "Happiness depends upon ourselves.", author: "Aristotle" },
+      { text: "Turn your wounds into wisdom.", author: "Oprah Winfrey" },
+      { text: "What we think, we become.", author: "Buddha" },
+      { text: "Act as if what you do makes a difference. It does.", author: "William James" }
+    ];
+
+    // Pick quote of the day based on date
+    const today = new Date();
+    const index = today.getDate() % quotes.length;
+    const dailyQuote = quotes[index];
+
+    document.getElementById("quote").textContent = `“${dailyQuote.text}”`;
+    document.getElementById("author").textContent = `— ${dailyQuote.author}`;
+  </script>
+</body>
+</html>
